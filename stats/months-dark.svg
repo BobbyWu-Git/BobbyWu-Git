@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="190" viewBox="0 0 380 190" role="img" aria-label="Contributions by month: Jan 12, Feb 10, Mar 29, Apr 41, May 88, Jun 107, Jul 1,882, Aug 1,579, Sep 1,834, Oct 1,020, Nov 2,011, Dec 4,631" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
+<title>Contributions by month: Jan 12, Feb 10, Mar 29, Apr 41, May 88, Jun 107, Jul 1,882, Aug 1,579, Sep 1,834, Oct 1,020, Nov 2,011, Dec 4,631</title>
+<rect x=".5" y=".5" width="379" height="189" rx="6" fill="#0d1117" stroke="#3d444d"/>
+<text x="20" y="32" font-size="14" fill="#9198a1" >Contributions by month</text>
+<path d="M25.2 154V154.0q0-1 1-1h16q1 0 1 1V154z" fill="#338ced"/><text x="34.2" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Jan</text>
+<path d="M53.5 154V154.0q0-1 1-1h16q1 0 1 1V154z" fill="#338ced"/><text x="62.5" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Feb</text>
+<path d="M81.8 154V154.0q0-1 1-1h16q1 0 1 1V154z" fill="#338ced"/><text x="90.8" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Mar</text>
+<path d="M110.2 154V154.0q0-1 1-1h16q1 0 1 1V154z" fill="#338ced"/><text x="119.2" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Apr</text>
+<path d="M138.5 154V154.0q0-1.672209026128266 1.672209026128266-1.672209026128266h14.655581947743467q1.672209026128266 0 1.672209026128266 1.672209026128266V154z" fill="#338ced"/><text x="147.5" y="171" font-size="12" fill="#9198a1" text-anchor="middle">May</text>
+<path d="M166.8 154V154.0q0-2.0332541567695963 2.0332541567695963-2.0332541567695963h13.933491686460808q2.0332541567695963 0 2.0332541567695963 2.0332541567695963V154z" fill="#338ced"/><text x="175.8" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Jun</text>
+<path d="M195.2 154V122.2q0-4 4-4h10q4 0 4 4V154z" fill="#338ced"/><text x="204.2" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Jul</text>
+<path d="M223.5 154V128.0q0-4 4-4h10q4 0 4 4V154z" fill="#338ced"/><text x="232.5" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Aug</text>
+<path d="M251.8 154V123.1q0-4 4-4h10q4 0 4 4V154z" fill="#338ced"/><text x="260.8" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Sep</text>
+<path d="M280.2 154V138.6q0-4 4-4h10q4 0 4 4V154z" fill="#338ced"/><text x="289.2" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Oct</text>
+<path d="M308.5 154V119.8q0-4 4-4h10q4 0 4 4V154z" fill="#338ced"/><text x="317.5" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Nov</text>
+<path d="M336.8 154V70.0q0-4 4-4h10q4 0 4 4V154z" fill="#338ced"/><text x="345.8" y="171" font-size="12" fill="#9198a1" text-anchor="middle">Dec</text><text x="345.8" y="59.0" font-size="13" fill="#f0f6fc" text-anchor="middle" font-weight="600">4,631</text>
+<path d="M20 154.5H360" stroke="#3d444d"/>
+</svg>
