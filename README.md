@@ -22,6 +22,10 @@ I build AI agents that do real work, and the tools to run a whole team of them a
 - 🧩 **[wAize](https://www.waize.dev)** - my Toronto agency for custom software, automation and applied AI
 - 🏫 **[PrompToGo](https://promptogo.ca)** - in-person AI classes where teens build a real project every time
 
+## Open Source
+
+- 🧮 **[WJNscript](https://github.com/BobbyWu-Git/wjnscript)** - short messages between AI agents and short views of long logs, with every trial public, the failed ones too
+
 ## By the Numbers
 
 <!-- stats:start -->
