@@ -1,4 +1,4 @@
-// Redraws the four pictures in this folder and the numbers block in README.md
+// Redraws the two pictures in this folder and the numbers block in README.md
 // from GitHub's public contribution page. No login, no service, no dependencies.
 //   node stats/draw.mjs            fetch and draw
 //   node stats/draw.mjs page.html  draw from a saved copy
@@ -36,10 +36,8 @@ const asOf = new Date(`${last}T12:00Z`).toLocaleString('en-US', { month: 'short'
 const f = n => n.toLocaleString('en-US');
 
 const W = 380, H = 190;
-const modes = {
-  light: { bg: '#ffffff', edge: '#d1d9e0', ink: '#1f2328', soft: '#59636e', bar: '#257de0' },
-  dark: { bg: '#0d1117', edge: '#3d444d', ink: '#f0f6fc', soft: '#9198a1', bar: '#338ced' },
-};
+// One dark set for light and dark pages: GitHub picks light or dark files by the system, not by its own theme.
+const c = { bg: '#0d1117', edge: '#3d444d', ink: '#f0f6fc', soft: '#9198a1', bar: '#338ced' };
 const frame = (c, title, body) => `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}" role="img" aria-label="${title}" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI','Noto Sans',Helvetica,Arial,sans-serif">
 <title>${title}</title>
 <rect x=".5" y=".5" width="${W - 1}" height="${H - 1}" rx="6" fill="${c.bg}" stroke="${c.edge}"/>
@@ -50,35 +48,30 @@ const text = (x, y, size, fill, s, more = '') => `<text x="${x}" y="${y}" font-s
 
 const alt1 = `${f(total)} contributions on ${active} active days in 12 months, as of ${asOf}`;
 const alt2 = `Contributions by month: ${months.map(([m, n]) => `${name(m)} ${f(n)}`).join(', ')}`;
-for (const [mode, c] of Object.entries(modes)) {
-  writeFileSync(new URL(`numbers-${mode}.svg`, here), frame(c, alt1, [
-    text(20, 32, 14, c.soft, 'Last 12 months on GitHub'),
-    text(20, 92, 44, c.ink, f(total), 'font-weight="600"'),
-    text(20, 114, 14, c.soft, 'contributions'),
-    text(230, 92, 44, c.ink, active, 'font-weight="600"'),
-    text(230, 114, 14, c.soft, 'active days'),
-    text(20, 170, 13, c.soft, `As of ${asOf}`),
-  ].join('\n')));
+writeFileSync(new URL('numbers.svg', here), frame(c, alt1, [
+  text(20, 32, 14, c.soft, 'Last 12 months on GitHub'),
+  text(20, 92, 44, c.ink, f(total), 'font-weight="600"'),
+  text(20, 114, 14, c.soft, 'contributions'),
+  text(230, 92, 44, c.ink, active, 'font-weight="600"'),
+  text(230, 114, 14, c.soft, 'active days'),
+  text(20, 170, 13, c.soft, `As of ${asOf}`),
+].join('\n')));
 
-  const max = Math.max(...months.map(m => m[1])), base = 154, tall = 88, slot = (W - 40) / months.length, bw = 18;
-  const bars = months.map(([m, n], i) => {
-    const h = Math.max(1, n / max * tall), x = 20 + i * slot + (slot - bw) / 2, r = Math.min(4, h), y = base - h, mid = x + bw / 2;
-    return `<path d="M${x.toFixed(1)} ${base}V${(y + r).toFixed(1)}q0-${r} ${r}-${r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${base}z" fill="${c.bar}"/>`
-      + text(mid.toFixed(1), base + 17, 12, c.soft, name(m), 'text-anchor="middle"')
-      + (n === max ? text(mid.toFixed(1), (y - 7).toFixed(1), 13, c.ink, f(n), 'text-anchor="middle" font-weight="600"') : '');
-  });
-  writeFileSync(new URL(`months-${mode}.svg`, here), frame(c, alt2, [
-    text(20, 32, 14, c.soft, 'Contributions by month'),
-    ...bars,
-    `<path d="M20 ${base + .5}H${W - 20}" stroke="${c.edge}"/>`,
-  ].join('\n')));
-}
+const max = Math.max(...months.map(m => m[1])), base = 154, tall = 88, slot = (W - 40) / months.length, bw = 18;
+const bars = months.map(([m, n], i) => {
+  const h = Math.max(1, n / max * tall), x = 20 + i * slot + (slot - bw) / 2, r = Math.min(4, h), y = base - h, mid = x + bw / 2;
+  return `<path d="M${x.toFixed(1)} ${base}V${(y + r).toFixed(1)}q0-${r} ${r}-${r}h${bw - 2 * r}q${r} 0 ${r} ${r}V${base}z" fill="${c.bar}"/>`
+    + text(mid.toFixed(1), base + 17, 12, c.soft, name(m), 'text-anchor="middle"')
+    + (n === max ? text(mid.toFixed(1), (y - 7).toFixed(1), 13, c.ink, f(n), 'text-anchor="middle" font-weight="600"') : '');
+});
+writeFileSync(new URL('months.svg', here), frame(c, alt2, [
+  text(20, 32, 14, c.soft, 'Contributions by month'),
+  ...bars,
+  `<path d="M20 ${base + .5}H${W - 20}" stroke="${c.edge}"/>`,
+].join('\n')));
 
 const pic = (file, alt) => `  <a href="https://github.com/${USER}">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="stats/${file}-dark.svg">
-      <img src="stats/${file}-light.svg" width="${W}" alt="${alt}">
-    </picture>
+    <img src="stats/${file}.svg" width="${W}" alt="${alt}">
   </a>`;
 const readme = new URL('../README.md', here);
 const old = readFileSync(readme, 'utf8');

@@ -27,16 +27,10 @@ I build AI agents that do real work, and the tools to run a whole team of them a
 <!-- stats:start -->
 <p>
   <a href="https://github.com/BobbyWu-Git">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="stats/numbers-dark.svg">
-      <img src="stats/numbers-light.svg" width="380" alt="13,244 contributions on 244 active days in 12 months, as of Dec 28, 2026">
-    </picture>
+    <img src="stats/numbers.svg" width="380" alt="13,244 contributions on 244 active days in 12 months, as of Dec 28, 2026">
   </a>
   <a href="https://github.com/BobbyWu-Git">
-    <picture>
-      <source media="(prefers-color-scheme: dark)" srcset="stats/months-dark.svg">
-      <img src="stats/months-light.svg" width="380" alt="Contributions by month: Jan 12, Feb 10, Mar 29, Apr 41, May 88, Jun 107, Jul 1,882, Aug 1,579, Sep 1,834, Oct 1,020, Nov 2,011, Dec 4,631">
-    </picture>
+    <img src="stats/months.svg" width="380" alt="Contributions by month: Jan 12, Feb 10, Mar 29, Apr 41, May 88, Jun 107, Jul 1,882, Aug 1,579, Sep 1,834, Oct 1,020, Nov 2,011, Dec 4,631">
   </a>
 </p>
 <!-- stats:end -->
